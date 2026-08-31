@@ -4,7 +4,9 @@
 
 - [x] **`trust proxy` no Express** — resolvido em 2026-08-31.
 - [x] **Guarda de produção no seed** — resolvido em 2026-08-31.
+- [x] **Frontend integrado à API** — login, rotas protegidas e CRUD consumindo o backend. Resolvido em 2026-08-31.
 - [ ] **Suíte de testes** dos fluxos críticos de [[Plano de Testes]].
+- [ ] **Vite dev-server (esbuild)** — 2 vulnerabilidades só de desenvolvimento; fix exige Vite 7+ (major). Produção está com 0. Avaliar upgrade coordenado de Vite + plugin-react.
 - [ ] **Trocar credenciais do seed** antes de qualquer exposição pública.
 - [ ] **Backup automatizado** na VPS conforme [[Backup e Restauração]].
 

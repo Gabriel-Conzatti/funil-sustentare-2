@@ -32,3 +32,28 @@ Registradas em [[Backlog]] e [[Problemas Conhecidos]].
 
 **Próximo passo**
 Publicar no GitHub, provisionar a VPS e validar o fluxo de login ponta a ponta.
+
+## 2026-08-31 — Frontend integrado à API e preparação do Hostinger
+
+**Contexto**
+O protótipo `sustentare-crm.jsx` operava com dados em memória e nunca foi salvo no repositório. Banco criado no hosting compartilhado (`u278435480_Funil_Sust`), não na VPS.
+
+**Feito**
+- App React montado do zero (Vite + React Router 7): `AuthContext`, `ProtectedRoute`, `AppLayout`, `Modal` e as páginas Login, Agendamentos, Prospecções, AdminUsuarios e Perfil.
+- Remoção total de dados em memória — todas as telas consomem a API via `services/api.js`.
+- Login com JWT em `localStorage`, rotas protegidas por papel, área admin restrita.
+- `database.hostinger.sql` sem `CREATE DATABASE/USE/USER` e sem triggers, pronto para importar no phpMyAdmin.
+- React Router atualizado para v7 — zerou as vulnerabilidades de produção.
+- Build de produção validado (106 módulos, 0 erros).
+
+**Decisões**
+- Arquitetura definida: API na VPS conectando ao MySQL do compartilhado via Remote MySQL (hosting compartilhado não roda Node persistente).
+- Interface reconstruída fielmente ao domínio documentado, já que o protótipo original não era recuperável.
+
+**Pendências**
+- 2 vulnerabilidades dev-only em Vite/esbuild (fix exige Vite 7 major). Produção limpa.
+- Ativar Remote MySQL e liberar o IP da VPS — ação de painel, pendente do usuário.
+- Sem suíte de testes automatizados.
+
+**Próximo passo**
+Provisionar banco (importar `database.hostinger.sql`), subir a API na VPS com Remote MySQL e validar login ponta a ponta.

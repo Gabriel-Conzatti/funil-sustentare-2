@@ -10,6 +10,8 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 - Criação de usuários exclusivamente pelo painel admin.
 - CRUD de agendamentos com cálculo automático da janela de compra.
 - CRUD de prospecções.
+- Frontend React (Vite + React Router 7): login com JWT, rotas protegidas por papel, telas de agendamentos, prospecções, usuários (admin) e perfil, todas consumindo a API.
+- Schema específico para Hostinger em `database.hostinger.sql` (sem CREATE DATABASE/USER/triggers).
 - Trilha de auditoria em `logs_auditoria` com IP, user-agent e valores antes/depois.
 - Rate limiting global e específico para login.
 - Schema MySQL em `database.sql` com 7 tabelas e índices.
