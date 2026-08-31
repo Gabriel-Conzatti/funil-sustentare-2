@@ -10,7 +10,7 @@ jspm_packages/
 # ===== Segredos / Ambiente =====
 .env
 .env.*
-!.env.example
+!*.example
 *.pem
 *.key
 *.p12
